@@ -31,8 +31,8 @@ body {
   color: var(--blanco);
   font-family: 'Rajdhani', sans-serif;
   font-size: 17px;
-  min-width: 1200px;
-  cursor: auto; /* Cambiado de 'none' a 'auto' para eliminar cursor personalizado */
+  min-width: 0;
+  cursor: auto;
 }
 
 /* SCROLLBAR */
@@ -131,8 +131,10 @@ nav .nav-tel {
   min-height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 80px;
   overflow: hidden;
+  gap: 60px;
 }
 
 .hero-bg-circle {
@@ -172,9 +174,35 @@ nav .nav-tel {
 }
 
 .hero-content {
-  max-width: 680px;
+  max-width: 580px;
+  flex-shrink: 0;
   animation: fadeUp 1s ease both;
 }
+
+/* HERO IMAGE */
+.hero-image-col {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 1s ease 0.3s both;
+  min-width: 0;
+}
+
+.hero-img-frame {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+}
+
+.hero-img-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5)) drop-shadow(0 0 40px rgba(136,196,62,0.08));
+}
+
+
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
@@ -870,4 +898,341 @@ footer {
   font-size: 13px;
   color: var(--acento);
   letter-spacing: 1px;
+}
+
+/* ============================================
+   HAMBURGER MENU BUTTON
+   ============================================ */
+.nav-check {
+  display: none;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 200;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--verde);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animación ✕ cuando el checkbox está marcado */
+.nav-check:checked ~ .nav-toggle span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-check:checked ~ .nav-toggle span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-check:checked ~ .nav-toggle span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============================================
+   RESPONSIVE — TABLET (≤ 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+  nav {
+    padding: 0 32px;
+  }
+
+  nav ul {
+    gap: 20px;
+  }
+
+  #inicio {
+    padding: 100px 40px 60px;
+    gap: 40px;
+  }
+
+  .hero-content {
+    max-width: 480px;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .hero-img-frame {
+    max-width: 400px;
+  }
+
+  section {
+    padding: 70px 40px;
+  }
+
+  #contacto,
+  #multimedia,
+  #mapa {
+    padding: 70px 40px;
+  }
+
+  .servicios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item {
+    padding: 24px 32px;
+  }
+
+  footer {
+    padding: 50px 40px 30px;
+  }
+
+  .horarios-flex {
+    gap: 36px;
+  }
+
+  .horarios-info {
+    width: 280px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ============================================ */
+@media (max-width: 768px) {
+
+  /* NAV */
+  nav {
+    padding: 0 20px;
+    height: 60px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  nav ul.nav-menu {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(5, 10, 14, 0.98);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(136, 196, 62, 0.2);
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .nav-check:checked ~ ul.nav-menu {
+    max-height: 400px;
+    padding: 12px 0;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 14px 28px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* HERO */
+  #inicio {
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 24px 50px;
+    gap: 36px;
+    min-height: 100svh;
+    text-align: center;
+  }
+
+  .hero-bg-circle {
+    width: 300px;
+    height: 300px;
+    right: -80px;
+    top: 20%;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    text-align: center;
+    padding: 14px 24px;
+  }
+
+  .hero-image-col {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .hero-img-frame {
+    max-width: 100%;
+  }
+
+  /* STATS */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-item {
+    padding: 20px 16px;
+    border-right: 1px solid rgba(0,255,136,0.08);
+    border-bottom: 1px solid rgba(0,255,136,0.08);
+  }
+
+  .stat-item:nth-child(2),
+  .stat-item:nth-child(4) {
+    border-right: none;
+  }
+
+  .stat-item:nth-child(3),
+  .stat-item:nth-child(4) {
+    border-bottom: none;
+  }
+
+  .stat-num {
+    font-size: 28px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 56px 20px;
+  }
+
+  #contacto,
+  #multimedia,
+  #mapa {
+    padding: 56px 20px;
+  }
+
+  h2 {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  /* SERVICIOS */
+  .servicios-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .servicio-card {
+    padding: 28px 24px;
+  }
+
+  /* NOSOTROS */
+  #nosotros .content-flex {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  #nosotros .visual-col {
+    width: 100%;
+  }
+
+  /* PRECIOS */
+  .tabla-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 520px;
+  }
+
+  thead th,
+  tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  /* MULTIMEDIA */
+  .media-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* HORARIOS */
+  .horarios-flex {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .horarios-info {
+    width: 100%;
+  }
+
+  /* CONTACTO */
+  .contacto-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 20px 24px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — SMALL MOBILE (≤ 420px)
+   ============================================ */
+@media (max-width: 420px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  .nav-logo {
+    font-size: 17px;
+  }
+
+  .stat-num {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 15px;
+  }
 }
